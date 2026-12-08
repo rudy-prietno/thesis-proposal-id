@@ -1,0 +1,21 @@
+# Hanya file yang dibutuhkan browser yang dipublikasikan:
+#   index.html, manifest.webmanifest, .nojekyll, assets/, sections/, src/
+# Selebihnya tetap di komputer ini.
+
+# Alat lokal, tes, dan draf terjemahan (tidak dibutuhkan online)
+tools/
+tests/
+artifacts/
+start.command
+README.md
+
+# File sistem dan editor
+.DS_Store
+**/.DS_Store
+*.log
+.vscode/
+.idea/
+__pycache__/
+
+# PDF hasil ekspor (besar; disimpan lokal)
+export/

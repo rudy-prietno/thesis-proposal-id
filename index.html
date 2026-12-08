@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Proposal Tesis">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="icon" href="data:,">
+  <title>EP–ALNS · Presentasi Proposal Tesis</title>
+
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/styles/tokens.css">
+  <link rel="stylesheet" href="assets/styles/deck.css">
+  <link rel="stylesheet" href="assets/styles/content.css">
+  <link rel="stylesheet" href="assets/styles/simulation.css">
+
+  <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three/three.module.js",
+                   "three/orbit": "./assets/vendor/three/OrbitControls.js" } }
+  </script>
+  <script src="assets/vendor/katex/katex.min.js" defer></script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="viewport"><main class="stage" id="stage" aria-live="polite"></main></div>
+  <nav class="outline" id="outline" aria-label="Daftar isi"></nav>
+  <div class="hint">← → slide · O daftar isi · F layar penuh</div>
+  <div class="rotate-tip">Geser ← → untuk ganti slide<br>Putar ponsel ke posisi mendatar, atau ketuk ikon ponsel untuk tampilan lanskap</div>
+</body>
+</html>

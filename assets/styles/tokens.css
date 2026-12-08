@@ -1,0 +1,29 @@
+/* Design tokens: one paper tone, one ink scale, one accent, two status colours. */
+:root {
+  --paper: #f5f3ee;
+  --paper-2: #ebe8e0;          /* panels, 3D viewport */
+  --paper-3: #e0dcd2;
+  --ink: #17191e;
+  --ink-2: #474a52;
+  --ink-3: #82858c;
+  --rule: #d6d1c6;
+  --rule-strong: #b9b3a6;
+
+  --accent: #b8461b;           /* section numbers, current step, selected */
+  --accent-soft: #f3e1d6;
+  --pass: #2f6f4f;             /* feasible / accepted */
+  --pass-soft: #dcebe1;
+  --fail: #a8322b;             /* rejected / failed */
+  --fail-soft: #f4dcd8;
+  --info: #2b5d7c;             /* neutral highlight (data, routes) */
+  --info-soft: #dbe7ee;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --stage-w: 1600px;
+  --stage-h: 900px;
+  --pad-x: 88px;
+  --pad-top: 56px;
+}
