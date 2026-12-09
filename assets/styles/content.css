@@ -240,8 +240,13 @@ kbd { font-family: var(--mono); font-size: 0.85em; border: 1px solid var(--rule-
 /* ----------------------------------------------------- research flow */
 .research-flow svg { display: block; width: 100%; height: auto; max-height: 660px; }
 .research-flow .flow-num { font-family: var(--sans); font-size: 22px; font-weight: 700; fill: var(--accent); }
-.research-flow .flow-text { font-family: var(--sans); font-size: 21px; fill: var(--ink); }
+.research-flow .flow-text { font-family: var(--sans); font-size: 19px; fill: var(--ink); }
 .research-flow .flow-text.is-strong { font-weight: 600; }
+.research-flow .flow-text.is-title { font-size: 22px; font-weight: 700; }
+.research-flow .flow-text.is-small { font-size: 18px; }
+.research-flow .flow-text.is-note { font-size: 17px; font-style: italic; fill: var(--ink-2); }
+.research-flow .flow-head { font-family: var(--sans); font-size: 19px; font-weight: 700; fill: var(--accent); }
+.research-flow .flow-note { font-family: var(--sans); font-size: 17px; fill: var(--ink-2); }
 
 /* ------------------------------------------------- two-stage flow slide */
 .stages { display: grid; grid-template-columns: minmax(0, 0.9fr) 34px minmax(0, 1.5fr) 34px minmax(0, 0.95fr) 34px minmax(0, 1.9fr);
