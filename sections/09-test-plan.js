@@ -1,9 +1,9 @@
 // 9 Rancangan Pengujian dan Evaluasi — Bab III §3.4 (Evaluasi, Metrik Evaluasi, Skenario Pengujian) and the instance
-// split of §3.2, following the protocol revision draft of 7 Dec 2026 (Susunan A + Opsi 2, ep-alns protocol.py).
+// split of §3.2, following the two-group proposal draft of 9 Dec 2026 (pratinjau-proposal-usulan.pdf).
 // Three slides, in the order they are presented:
 //   1. why and how: three comparison purposes, the test flow, what is kept equal, the independent check;
-//   2. preliminary test: choosing (H, L) on 15 preliminary instances (indices 001–005 per size);
-//   3. final evaluation: Layer 0 packing on 135 instances, routing without vs with Stage 1 on 45 instances.
+//   2. preliminary test: choosing (H, L) on 15 preliminary instances, both groups, seeds 0–4;
+//   3. final evaluation: packing (12 configurations) on 135 instances, routing without vs with Stage 1 on 45 instances.
 import { eq, m } from '../src/deck/markup.js';
 
 const flowBox = (tag, title, text, kind = '') => `<div class="tp-flow__box ${kind}"><span>${tag}</span><b>${title}</b><small>${text}</small></div>`;
@@ -27,7 +27,6 @@ const RESULT_ROWS = [
   ['Total biaya tetap kendaraan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k1}`],
   ['Total biaya variabel perjalanan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k2}D(R_k)`],
   ['<b>Total biaya distribusi (Rp)</b>', m`F(X^\star)`, true],
-  ['Tingkat kelayakan, TK (%)', 'pelaksanaan layak ÷ direncanakan'],
   ['Waktu komputasi (detik)', m`\Delta t_a=t_a^{\mathrm{akhir}}-t_a^{\mathrm{awal}}`],
 ];
 
@@ -42,7 +41,7 @@ export default {
           pelanggan yang sama.</p>
         <div class="tp-goals">
           <div><span>1</span><b>Antarkonfigurasi</b><p>Pengaturan pengemasan mana yang menghasilkan rencana distribusi terbaik
-            pada instans yang sama.</p><em>20 konfigurasi pengemasan, 12 pada perutean</em></div>
+            pada instans yang sama.</p><em>12 konfigurasi γ = (μ, η) pada pengemasan dan perutean</em></div>
           <div><span>2</span><b>Terhadap profil kardus acuan</b><p>Perubahan hasil ketika pengemasan acuan diganti oleh
             pengemasan yang diuji.</p><em>selisih relatif biaya SR</em></div>
           <div><span>3</span><b>Solusi awal dan solusi akhir</b><p>Perbaikan biaya yang diperoleh selama pencarian ALNS pada
@@ -50,10 +49,10 @@ export default {
         </div>
         <div class="tp-flow">
           ${flowBox('Data', '210 instans', '75 pendahuluan + 135 evaluasi akhir; 25, 50, 75 pelanggan')}
-          <i></i>${flowBox('Tahap A', 'Uji pendahuluan', '15 instans → satu pasangan (H, L)')}
+          <i></i>${flowBox('Tahap A', 'Uji pendahuluan', '15 instans, kedua kelompok → satu pasangan (H, L)')}
           <i></i>${flowBox('Tahap B', 'Evaluasi akhir', 'pengemasan 135 instans · perutean 45 instans · seed 0–4', 'is-key')}
           <i></i>${flowBox('Pemeriksaan', 'Pemeriksa independen', 'X₀ dan X⋆ dihitung ulang')}
-          <i></i>${flowBox('Hasil', 'Metrik dan perbandingan', 'biaya, PVK, PRM, TK, waktu', 'is-soft')}
+          <i></i>${flowBox('Hasil', 'Metrik dan perbandingan', 'biaya, PB, PVK, PRM, waktu', 'is-soft')}
         </div>
         <div class="tp-bottom">
           <section><p class="label label--accent">Dipertahankan sama pada setiap pembandingan</p>
@@ -86,10 +85,11 @@ export default {
               iterasi, berhenti lebih awal setelah 100 iterasi tanpa perbaikan.</p>
             <p class="label label--accent">2 · Cara menjalankan</p>
             <ul class="tp-list">
-              <li><b>15 instans</b> pendahuluan (indeks 001–005 untuk 25, 50, dan 75 pelanggan), terpisah dari 135 instans evaluasi akhir.</li>
-              <li>Empat pengaturan μ pada η = 0,7, seed 0–2.</li>
+              <li><b>15 instans</b> pendahuluan (lima untuk setiap ukuran 25, 50, dan 75 pelanggan), terpisah dari 135 instans evaluasi akhir.</li>
+              <li><b>Kedua kelompok</b> dengan pengaturan evaluasi akhir: profil acuan pada empat μ, dan 12 konfigurasi (empat μ × η ∈ {0,5; 0,7; 0,9}). Seed 0–4.</li>
               <li>Setiap H dijalankan sampai H iterasi. Ketiga calon L dibaca dari <b>satu riwayat</b> yang sama.</li>
-              <li>${m`15\times4\times3\times3`} = <b>540 pelaksanaan</b> ALNS → 1.620 catatan calon.</li>
+              <li>${m`15\times4\times5\times3`} = 900 (tanpa Tahap 1) + ${m`15\times12\times5\times3`} = 2.700 (dengan Tahap 1)
+                = <b>3.600 riwayat</b> ALNS → 10.800 catatan calon.</li>
             </ul>
           </section>
           <section>
@@ -97,18 +97,18 @@ export default {
             <div class="tp-steps">
               <div><span>a</span><div><b>Selisih biaya terhadap calon terbaik</b>
                 ${eq`g_j(\theta)=\frac{F_j(\theta)-F_j^{\mathrm{ref}}}{F_j^{\mathrm{ref}}}\times100\%`}
-                <small>θ = (H, L).<br>${m`F_j^{\mathrm{ref}}`} = biaya terendah di antara 9 calon pada kombinasi instans,
-                  konfigurasi, dan seed j yang sama.</small></div></div>
+                <small>θ = (H, L).<br>${m`F_j^{\mathrm{ref}}`} = biaya terendah di antara 9 calon pada kombinasi kelompok,
+                  instans, konfigurasi, dan seed j yang sama.</small></div></div>
               <div><span>b</span><div><b>Kualitas diukur pada ukuran terburuk</b>
                 ${eq`Q(\theta)=\max_{n\in\{25,50,75\}} Q_n(\theta)\le 1\%`}
-                <small>${m`Q_n`} = rerata ${m`g_j`} pada ukuran n.<br>Instans kecil tidak menutupi instans besar.</small></div></div>
+                <small>${m`Q_n`} = rerata ${m`g_j`} yang lebih besar dari kedua kelompok pada ukuran n.<br>Satu kelompok atau ukuran tidak menutupi yang lain.</small></div></div>
               <div><span>c</span><div><b>Di antara yang lolos, pilih yang tercepat</b>
-                <small>Rerata waktu pencarian per ukuran, bobot sama. Jika sama: H lebih kecil, lalu L lebih kecil.</small></div></div>
+                <small>Rerata waktu pencarian pada enam kombinasi kelompok × ukuran, bobot sama. Jika sama: H lebih kecil, lalu L lebih kecil.</small></div></div>
               <div><span>d</span><div><b>Jika tidak ada yang lolos 1%</b>
-                <small>Pilih Q terkecil, lalu waktu, H, dan L. Ketidakcapaian 1% dilaporkan.</small></div></div>
+                <small>Pilih Q terkecil, lalu waktu, H, dan L. Ketidakcapaian 1% dilaporkan. Satu pasangan dipakai untuk kedua kelompok, seluruh ukuran, dan konfigurasi.</small></div></div>
             </div>
             <p class="tp-note">Batas 1% adalah toleransi pemilihan parameter, bukan klaim kedekatan dengan optimum global.
-              Hanya pasangan dengan X₀ layak dan rekaman lengkap yang dibandingkan; kegagalan tidak diberi biaya nol.</p>
+              Hanya hasil dengan profil berhasil, X₀ layak, dan rekaman lengkap yang dibandingkan; kegagalan tidak diberi biaya nol.</p>
           </section>
         </div>
       </div>`,
@@ -118,13 +118,13 @@ export default {
       body: `<div class="tp">
         <div class="tp-final">
           <section class="tp-final__left">
-            <p class="tp-note"><b>Lapisan 0, pengemasan saja:</b> 20 konfigurasi + ${m`P^{\mathrm{acuan}}`} pada seluruh 135 instans
-              akhir, tanpa ALNS, untuk PVK dan ukuran pengemasan.</p>
-            <p class="label label--accent">Lapisan perutean: dua kelompok pada 45 instans yang sama</p>
+            <p class="tp-note"><b>Evaluasi pengemasan:</b> 12 konfigurasi + ${m`P^{\mathrm{acuan}}`} pada seluruh 135 instans
+              akhir, tanpa ALNS: PVK, jumlah kardus, volume luar, waktu pengemasan, dan keberhasilan profil.</p>
+            <p class="label label--accent">Rencana distribusi: dua kelompok pada 45 instans yang sama</p>
             <div class="tp-groups">
               <div><b>Tanpa optimasi Tahap 1</b>
-                <p>Profil kardus acuan ${m`P^{\mathrm{acuan}}`}: EP–FF wall (z, x, y), tanpa rekursi η, dibentuk sekali per instans.</p>
-                <p>Dipakai pada empat pengaturan pemuatan μ.</p>
+                <p>Profil kardus siap ${m`P^{\mathrm{acuan}}`}: EP–FF wall (z, x, y), tanpa rekursi η, disiapkan sekali per instans.</p>
+                <p>Dimuat dengan empat pengaturan μ; hasilnya dipakai kembali untuk ketiga η.</p>
                 <em>45 × 4 = 180 pasangan · 900 pengulangan</em></div>
               <div class="is-key"><b>Dengan optimasi Tahap 1</b>
                 <p>EP mengemas produk sesuai ${m`\gamma=(\mu,\eta)`}: μ ∈ {FF-wall, FF-layer, FF-column, BF}, η ∈ {0,5; 0,7; 0,9}.</p>
@@ -138,7 +138,7 @@ export default {
               lebih rendah. <b>Median</b> biaya per instans menjadi dasar utama, rerata melengkapi.</p>
             <p class="label label--accent">Pembandingan tambahan</p>
             <ul class="tp-list">
-              <li>FF-wall, FF-layer, FF-column pada η sama; BF terhadap FF-wall pada η sama; variasi η pada μ sama (biaya pada tiga nilai η, PVK pada lima nilai di Lapisan 0).</li>
+              <li>FF-wall, FF-layer, FF-column pada η sama; BF terhadap FF-wall pada η sama; variasi tiga nilai η pada μ sama, baik untuk pengemasan maupun rencana distribusi.</li>
               <li>Profil dengan PVK tertinggi terhadap profil dengan median biaya akhir terendah.</li>
               <li>${m`\mathrm{PB}=\frac{F(X_0)-F(X^\star)}{F(X_0)}\times100\%`}: perbaikan selama ALNS pada profil yang sama.</li>
             </ul>

@@ -19,7 +19,7 @@ const ROWS = [
   ['Akuisisi data dan implementasi', '210 instans terbentuk dan tervalidasi; kode EP, ALNS, dan pemeriksaan muatan 3D terverifikasi.',
     d(2026, 11, 25), d(2026, 12, 8)],
   ['Sidang proposal', 'Proposal dipresentasikan dan disetujui penguji.', d(2026, 12, 7), d(2026, 12, 11), 'now'],
-  ['Pengujian dan analisis', 'Pemilihan parameter (540 pelaksanaan ALNS), pengemasan Lapisan 0 pada 135 instans, dan 3.600 pengulangan perutean pada 45 instans selesai dan dianalisis; seminar didaftarkan paling lambat 17 Des 2026.',
+  ['Pengujian dan analisis', 'Pemilihan parameter (3.600 pelaksanaan ALNS), pengemasan 12 konfigurasi pada 135 instans, dan pembandingan dua kelompok (3.600 pengulangan ALNS pada 45 instans) selesai dan dianalisis; seminar didaftarkan paling lambat 17 Des 2026.',
     d(2026, 12, 7), d(2026, 12, 17)],
   ['Seminar tesis', 'Hasil penelitian dipresentasikan di hadapan tiga dosen penilai.', d(2026, 12, 21), d(2026, 12, 23), 'exam'],
   ['Penyusunan naskah tesis', 'Naskah direvisi sesuai masukan seminar, disetujui pembimbing, dan didaftarkan paling lambat 7 Jan 2027.',
