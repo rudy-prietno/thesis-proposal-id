@@ -1,9 +1,10 @@
 // 9 Rancangan Pengujian dan Evaluasi — Bab III §3.4 (Evaluasi, Metrik Evaluasi, Skenario Pengujian) and the instance
 // split of §3.2, following the two-group proposal draft of 9 Dec 2026 (pratinjau-proposal-usulan.pdf).
-// Three slides, in the order they are presented:
+// Four slides, in the order they are presented:
 //   1. why and how: three comparison purposes, the test flow, what is kept equal, the independent check;
 //   2. preliminary test: choosing (H, L) on 15 preliminary instances, both groups, seeds 0–4;
-//   3. final evaluation: packing (12 configurations) on 135 instances, routing without vs with Stage 1 on 45 instances.
+//   3. final evaluation, two groups: same Stage 2, the role of μ, η and the EP–FF–wall reference profile;
+//   4. final evaluation, comparison: SR, extra comparisons, planned results table.
 import { eq, m } from '../src/deck/markup.js';
 
 const flowBox = (tag, title, text, kind = '') => `<div class="tp-flow__box ${kind}"><span>${tag}</span><b>${title}</b><small>${text}</small></div>`;
@@ -29,6 +30,64 @@ const RESULT_ROWS = [
   ['<b>Total biaya distribusi (Rp)</b>', m`F(X^\star)`, true],
   ['Waktu komputasi (detik)', m`\Delta t_a=t_a^{\mathrm{akhir}}-t_a^{\mathrm{awal}}`],
 ];
+
+// Final evaluation, both groups: same Stage 2, different origin of the carton profile (Bab III §3.4.3).
+const G_CARD = 'fill="#fbfaf6" stroke="#b9b3a6" stroke-width="1.2"';
+const G_KEY = 'fill="#f3e1d6" stroke="#b8461b" stroke-width="1.2"';
+const G_LINE = 'stroke="#5f5a50" stroke-width="1.6" fill="none"';
+const gArrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${G_LINE} marker-end="url(#grp-arr)"/>`;
+function gText(cx, cy, rows) {
+  const top = cy - ((rows.length - 1) * 22) / 2 + 6;
+  return rows.map((r, i) => {
+    const [t, cls] = Array.isArray(r) ? r : [r, 'g-text'];
+    return `<text x="${cx}" y="${top + i * 22}" text-anchor="middle" class="${cls}">${t}</text>`;
+  }).join('');
+}
+const gBox = (x, y, w, h, rows, attrs = G_CARD) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" ${attrs}/>${gText(x + w / 2, y + h / 2, rows)}`;
+const gIo = (x, y, w, h, rows, attrs = G_CARD) =>
+  `<polygon points="${x + 16},${y} ${x + w},${y} ${x + w - 16},${y + h} ${x},${y + h}" ${attrs}/>${gText(x + w / 2, y + h / 2, rows)}`;
+const sub = (base, s) => `${base}<tspan class="g-sub" dy="5">${s}</tspan>`;
+
+const groupsDiagram = () => {
+  const A = { y: 34, h: 86 }; const B = { y: 176, h: 86 };
+  const ay = A.y + A.h / 2; const by = B.y + B.h / 2;
+  return `<figure class="figure tp-groups-fig"><svg viewBox="0 0 1424 272" role="img"
+    aria-label="Dua kelompok evaluasi akhir: profil acuan dan profil hasil Tahap 1 masuk ke Tahap 2 yang sama">
+    <defs><marker id="grp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#5f5a50"/></marker></defs>
+    <text x="0" y="${A.y - 12}" class="g-head">Tanpa optimasi Tahap 1</text>
+    <text x="0" y="${B.y - 12}" class="g-head is-key">Dengan optimasi Tahap 1</text>
+
+    <rect x="-8" y="${A.y - 4}" width="566" height="${A.h + 8}" rx="4" fill="none" stroke="#82858c" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="550" y="${A.y + A.h + 22}" text-anchor="end" class="g-note">penyediaan masukan, di luar metode yang diuji</text>
+    ${gIo(0, A.y, 200, A.h, ['Produk pesanan'])}
+    ${gBox(250, A.y, 300, A.h, [['Penyiapan profil acuan', 'g-text is-strong'], 'EP–FF–wall (z, x, y)', ['tanpa rekursi · sekali per instans', 'g-text is-small']], 'fill="#ebe8e0" stroke="#b9b3a6" stroke-width="1.2"')}
+    ${gIo(600, A.y, 230, A.h, [['Profil kardus siap', 'g-text is-strong'], sub('P', 'acuan'), ['1 profil per instans', 'g-text is-small']])}
+    ${gArrow(200, ay, 248, ay)}${gArrow(550, ay, 598, ay)}
+
+    ${gIo(0, B.y, 200, B.h, ['Produk pesanan'])}
+    ${gBox(250, B.y, 300, B.h, [['Tahap 1: pengemasan EP', 'g-text is-strong'], 'γ = (μ, η): 4 μ × 3 η', ['12 konfigurasi yang diuji', 'g-text is-small']], G_KEY)}
+    ${gIo(600, B.y, 230, B.h, [['Profil kardus', 'g-text is-strong'], 'P̂<tspan class="g-sub" dy="5">γ</tspan>', ['12 profil per instans', 'g-text is-small']], G_KEY)}
+    ${gArrow(200, by, 248, by)}${gArrow(550, by, 598, by)}
+
+    ${gArrow(822, ay, 898, ay)}${gArrow(822, by, 898, by)}
+    <text x="864" y="${ay - 10}" text-anchor="middle" class="g-note">× 4 μ</text>
+    <text x="864" y="${by - 10}" text-anchor="middle" class="g-note">μ sama</text>
+
+    ${gBox(900, A.y, 290, B.y + B.h - A.y, [
+      ['Tahap 2 yang sama', 'g-text is-title'],
+      'Konstruksi solusi awal X₀',
+      'Pemuatan kardus dengan EP',
+      ['μ ∈ {FF-wall, FF-layer, FF-column, BF}', 'g-text is-small'],
+      'Pencarian ALNS, seed 0–4',
+      ['H, L, operator, armada, jarak sama', 'g-text is-small'],
+      ['isi dan jenis kardus tidak diubah', 'g-text is-small'],
+    ])}
+    ${gArrow(1190, ay, 1238, ay)}${gArrow(1190, by, 1238, by)}
+    ${gBox(1240, A.y, 184, A.h, [['45 × 4 = 180', 'g-text is-strong'], 'pasangan', ['900 pengulangan', 'g-text is-small']])}
+    ${gBox(1240, B.y, 184, B.h, [['45 × 12 = 540', 'g-text is-strong'], 'pasangan', ['2.700 pengulangan', 'g-text is-small']], G_KEY)}
+  </svg></figure>`;
+};
 
 export default {
   number: '9',
@@ -114,34 +173,55 @@ export default {
       </div>`,
     },
     {
-      subtitle: 'evaluasi akhir',
+      subtitle: 'evaluasi akhir: dua kelompok',
+      body: () => `<div class="tp tp--spread">
+        <p class="rwm-lead">Kedua kelompok menjalani <b>Tahap 2 yang sama</b>. Yang berbeda hanya <b>asal profil kardus</b>
+          yang masuk ke Tahap 2.</p>
+        ${groupsDiagram()}
+        <div class="tp-roles">
+          <section><p class="label label--accent">Peran <span class="nocase">μ</span> dan <span class="nocase">η</span></p>
+            <table class="tp-table tp-roles__table"><thead><tr><th></th><th>Tanpa optimasi Tahap 1</th><th>Dengan optimasi Tahap 1</th></tr></thead>
+              <tbody>
+                <tr><th>μ</th><td>Hanya pemuatan kardus di Tahap 2 (empat nilai).</td>
+                  <td>Pengemasan Tahap 1 <b>dan</b> pemuatan Tahap 2, dengan μ yang sama.</td></tr>
+                <tr><th>η</th><td><b>Tidak dipakai.</b></td>
+                  <td>Hanya ambang rekursi pengemasan Tahap 1. <b>Tidak dipakai</b> pada pemuatan.</td></tr>
+              </tbody></table></section>
+          <section><p class="label label--accent">Untuk apa EP–FF–wall?</p>
+            <p class="tp-note">Instans semisintetik tidak mempunyai profil kardus nyata. EP–FF–wall (z, x, y) tanpa rekursi
+              hanya <b>menyediakan masukan "kardus siap"</b> yang dapat diulang, dari pesanan dan katalog yang sama.
+              Prosedur ini <b>bukan konfigurasi yang dibandingkan</b>. Pemuatannya tetap diuji pada keempat μ, dan
+              kesimpulan berlaku terhadap acuan ini.</p></section>
+          <section><p class="label label--accent">Pemasangan hasil</p>
+            <p class="tp-note">Setiap ${m`\gamma=(\mu,\eta)`} dibandingkan dengan acuan pada <b>μ yang sama</b>, instans dan
+              seed yang sama. Hasil acuan pada satu μ dipakai untuk ketiga η, tidak dijalankan tiga kali.</p>
+            <p class="tp-note">Evaluasi pengemasan saja: 12 konfigurasi + ${m`P^{\mathrm{acuan}}`} pada 135 instans, tanpa ALNS.</p></section>
+        </div>
+      </div>`,
+    },
+    {
+      subtitle: 'evaluasi akhir: pembanding dan hasil',
       body: `<div class="tp">
         <div class="tp-final">
           <section class="tp-final__left">
-            <p class="tp-note"><b>Evaluasi pengemasan:</b> 12 konfigurasi + ${m`P^{\mathrm{acuan}}`} pada seluruh 135 instans
-              akhir, tanpa ALNS: PVK, jumlah kardus, volume luar, waktu pengemasan, dan keberhasilan profil.</p>
-            <p class="label label--accent">Rencana distribusi: dua kelompok pada 45 instans yang sama</p>
-            <div class="tp-groups">
-              <div><b>Tanpa optimasi Tahap 1</b>
-                <p>Profil kardus siap ${m`P^{\mathrm{acuan}}`}: EP–FF wall (z, x, y), tanpa rekursi η, disiapkan sekali per instans.</p>
-                <p>Dimuat dengan empat pengaturan μ; hasilnya dipakai kembali untuk ketiga η.</p>
-                <em>45 × 4 = 180 pasangan · 900 pengulangan</em></div>
-              <div class="is-key"><b>Dengan optimasi Tahap 1</b>
-                <p>EP mengemas produk sesuai ${m`\gamma=(\mu,\eta)`}: μ ∈ {FF-wall, FF-layer, FF-column, BF}, η ∈ {0,5; 0,7; 0,9}.</p>
-                <p>12 konfigurasi, masing-masing profil ${m`\widehat P_\gamma`}.</p>
-                <em>45 × 12 = 540 pasangan · 2.700 pengulangan</em></div>
-            </div>
-            <p class="tp-total">45 instans (indeks 001–015: 15 × 25, 15 × 50, 15 × 75 pelanggan). Total <b>720 pasangan</b> dan <b>3.600 pengulangan ALNS</b> (5 seed per pasangan).</p>
+            <p class="label label--accent">Cakupan</p>
+            <p class="tp-total" style="margin-top:0">Pengemasan: 12 konfigurasi + ${m`P^{\mathrm{acuan}}`} pada 135 instans akhir
+              (PVK, jumlah kardus, volume luar, waktu pengemasan, keberhasilan profil).<br>
+              Rencana distribusi: 45 instans (indeks 001–015 untuk 25, 50, 75 pelanggan), <b>720 pasangan</b> dan
+              <b>3.600 pengulangan ALNS</b> (5 seed per pasangan).</p>
             <p class="label label--accent">Pembanding utama</p>
             ${eq`\mathrm{SR}_{v,\gamma,\sigma}=\frac{F(X^{\star,\mathrm{acuan}}_{v,\mu,\sigma})-F(X^{\star}_{v,\gamma,\sigma})}{F(X^{\star,\mathrm{acuan}}_{v,\mu,\sigma})}\times100\%`}
-            <p class="tp-note">Dipasangkan pada instans v, pengaturan μ, dan seed σ yang sama. <b>SR &gt; 0</b>: biaya dengan Tahap 1
-              lebih rendah. <b>Median</b> biaya per instans menjadi dasar utama, rerata melengkapi.</p>
+            <p class="tp-note">Dipasangkan pada instans v, pengaturan μ, dan seed σ yang sama, bila kedua rencana layak.
+              <b>SR &gt; 0</b>: biaya dengan Tahap 1 lebih rendah. <b>Median</b> biaya per instans menjadi dasar utama,
+              rerata melengkapi.</p>
             <p class="label label--accent">Pembandingan tambahan</p>
             <ul class="tp-list">
-              <li>FF-wall, FF-layer, FF-column pada η sama; BF terhadap FF-wall pada η sama; variasi tiga nilai η pada μ sama, baik untuk pengemasan maupun rencana distribusi.</li>
+              <li>FF-wall, FF-layer, FF-column pada η sama; BF terhadap FF-wall pada η sama; variasi tiga nilai η pada μ sama.</li>
               <li>Profil dengan PVK tertinggi terhadap profil dengan median biaya akhir terendah.</li>
               <li>${m`\mathrm{PB}=\frac{F(X_0)-F(X^\star)}{F(X_0)}\times100\%`}: perbaikan selama ALNS pada profil yang sama.</li>
             </ul>
+            <p class="tp-note">Kegagalan pengemasan, konstruksi X₀, dan pemeriksaan akhir dilaporkan terpisah dan tidak
+              diberi biaya nol.</p>
           </section>
           <section class="tp-final__right">
             <p class="label label--accent">Rencana penyajian hasil</p>
