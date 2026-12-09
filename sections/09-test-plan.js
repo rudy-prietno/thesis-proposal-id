@@ -31,6 +31,24 @@ const RESULT_ROWS = [
   ['Waktu komputasi (detik)', m`\Delta t_a=t_a^{\mathrm{akhir}}-t_a^{\mathrm{awal}}`],
 ];
 
+// Styles live with the diagram so the slide does not depend on a separate stylesheet update.
+const GROUP_STYLE = `<style>
+.tp-groups-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tp-groups-fig .g-text { font-family: var(--sans); font-size: 17px; fill: var(--ink); }
+.tp-groups-fig .g-text.is-strong { font-weight: 600; }
+.tp-groups-fig .g-text.is-title { font-size: 19px; font-weight: 700; }
+.tp-groups-fig .g-text.is-small { font-size: 14.5px; fill: var(--ink-2); }
+.tp-groups-fig .g-sub { font-size: 12px; }
+.tp-groups-fig .g-head { font-family: var(--sans); font-size: 16px; font-weight: 700; fill: var(--ink); }
+.tp-groups-fig .g-head.is-key { fill: var(--accent); }
+.tp-groups-fig .g-note { font-family: var(--sans); font-size: 13.5px; font-style: italic; fill: var(--ink-3); }
+.tp-roles { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.tp-roles .label { margin-bottom: 6px; }
+.tp-roles__table { font-size: 14.5px; }
+.tp-roles__table th, .tp-roles__table td { vertical-align: top; padding: 5px 8px; }
+.tp-roles__table tbody th { font-size: 18px; color: var(--accent); width: 34px; }
+</style>`;
+
 // Final evaluation, both groups: same Stage 2, different origin of the carton profile (Bab III §3.4.3).
 const G_CARD = 'fill="#fbfaf6" stroke="#b9b3a6" stroke-width="1.2"';
 const G_KEY = 'fill="#f3e1d6" stroke="#b8461b" stroke-width="1.2"';
@@ -51,7 +69,7 @@ const sub = (base, s) => `${base}<tspan class="g-sub" dy="5">${s}</tspan>`;
 const groupsDiagram = () => {
   const A = { y: 34, h: 86 }; const B = { y: 176, h: 86 };
   const ay = A.y + A.h / 2; const by = B.y + B.h / 2;
-  return `<figure class="figure tp-groups-fig"><svg viewBox="0 0 1424 272" role="img"
+  return `${GROUP_STYLE}<figure class="figure tp-groups-fig"><svg viewBox="0 0 1424 272" role="img"
     aria-label="Dua kelompok evaluasi akhir: profil acuan dan profil hasil Tahap 1 masuk ke Tahap 2 yang sama">
     <defs><marker id="grp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
       <path d="M0,1 L10,5 L0,9 z" fill="#5f5a50"/></marker></defs>
@@ -67,8 +85,9 @@ const groupsDiagram = () => {
 
     ${gIo(0, B.y, 200, B.h, ['Produk pesanan'])}
     ${gBox(250, B.y, 300, B.h, [['Tahap 1: pengemasan EP', 'g-text is-strong'], 'γ = (μ, η): 4 μ × 3 η', ['12 konfigurasi yang diuji', 'g-text is-small']], G_KEY)}
-    ${gIo(600, B.y, 230, B.h, [['Profil kardus', 'g-text is-strong'], 'P̂<tspan class="g-sub" dy="5">γ</tspan>', ['12 profil per instans', 'g-text is-small']], G_KEY)}
+    ${gIo(600, B.y, 230, B.h, [['Profil kardus', 'g-text is-strong'], sub('P', 'γ'), ['12 profil per instans', 'g-text is-small']], G_KEY)}
     ${gArrow(200, by, 248, by)}${gArrow(550, by, 598, by)}
+    <polyline points="705,${by - 8} 709.5,${by - 12} 714,${by - 8}" stroke="#17191e" stroke-width="1.2" fill="none"/>
 
     ${gArrow(822, ay, 898, ay)}${gArrow(822, by, 898, by)}
     <text x="864" y="${ay - 10}" text-anchor="middle" class="g-note">× 4 μ</text>
