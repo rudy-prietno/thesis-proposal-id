@@ -14,17 +14,17 @@ const short = (t) => { const x = new Date(t); return `${x.getUTCDate()} ${MONTHS
 
 // [kegiatan, target terukur, awal, akhir, ujian?]
 const ROWS = [
-  ['Kajian pustaka dan penyusunan proposal', 'Proposal tersusun, diperbaiki sesuai masukan pembimbing, dan didaftarkan paling lambat 3 Des 2026.',
+  ['Kajian pustaka dan penyusunan proposal', 'Proposal tersusun, dikonsultasikan, dan diperbaiki sesuai masukan pembimbing, lalu didaftarkan paling lambat 3 Des 2026.',
     d(2026, 10, 27), d(2026, 11, 24)],
   ['Akuisisi data dan implementasi', '210 instans terbentuk dan tervalidasi; kode EP, ALNS, dan pemeriksaan muatan 3D terverifikasi.',
     d(2026, 11, 25), d(2026, 12, 8)],
   ['Sidang proposal', 'Proposal dipresentasikan dan disetujui penguji.', d(2026, 12, 7), d(2026, 12, 11), 'now'],
-  ['Pengujian dan analisis', 'Pemilihan parameter (3.600 pelaksanaan ALNS), pengemasan 12 konfigurasi pada 135 instans, dan pembandingan dua kelompok (3.600 pengulangan ALNS pada 45 instans) selesai dan dianalisis; seminar didaftarkan paling lambat 17 Des 2026.',
+  ['Pengujian dan analisis', 'Pemilihan parameter (3.600 pelaksanaan ALNS), pengemasan 12 konfigurasi pada 135 instans, dan pembandingan dua kelompok (3.600 pengulangan ALNS pada subset 45 instans) selesai dan dianalisis; seminar didaftarkan paling lambat 17 Des 2026.',
     d(2026, 12, 7), d(2026, 12, 17)],
   ['Seminar tesis', 'Hasil penelitian dipresentasikan di hadapan tiga dosen penilai.', d(2026, 12, 21), d(2026, 12, 23), 'exam'],
   ['Penyusunan naskah tesis', 'Naskah direvisi sesuai masukan seminar, disetujui pembimbing, dan didaftarkan paling lambat 7 Jan 2027.',
     d(2026, 12, 24), d(2027, 1, 7)],
-  ['Sidang tesis', 'Tesis berhasil dipertahankan di hadapan dewan penguji.', d(2027, 1, 11), d(2027, 1, 15), 'exam'],
+  ['Sidang tesis', 'Laporan tesis berhasil dipertahankan di hadapan dewan penguji.', d(2027, 1, 11), d(2027, 1, 15), 'exam'],
 ];
 
 // Month bands and week ticks of the timeline header.
@@ -62,8 +62,6 @@ export default {
       <div class="jp-foot">
         <span class="jp-key"><i class="jp-bar"></i>Kegiatan penelitian</span>
         <span class="jp-key"><i class="jp-bar jp-bar--exam"></i>Periode ujian</span>
-        <span class="jp-note">Tanggal ujian adalah rentang periode ujian; tanggal pelaksanaan ditetapkan Program Studi.
-          Bila seminar tesis bergeser ke 11–15 Jan 2027, sidang tesis menjadi 25–29 Jan 2027.</span>
       </div>
     </div>`,
   }],
