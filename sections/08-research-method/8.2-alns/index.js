@@ -5,9 +5,19 @@ const CHECK = `<svg class="alns-ico" viewBox="0 0 24 24" aria-hidden="true">
 const INFO = `<svg class="alns-ico alns-ico--info" viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="0.6"/></svg>`;
 
+// ρ_t (Eq. 3.33, proposal p. 49): drawn 1–10% each iteration × number of customers, rounded, at least 1.
+// Shown under step 2, where customers are removed. Styles are inline so the slide does not depend on a stylesheet update.
+const RHO_BOX = 'display:block;margin-top:5px;padding:4px 10px;border-left:2px solid var(--accent);'
+  + 'font-size:14px;line-height:1.5;color:var(--ink-2)';
+const RHO_CHIP = 'display:inline-block;padding:0 7px;margin-right:6px;border:1px solid var(--rule-strong);'
+  + 'border-radius:3px;background:#fbfaf6;white-space:nowrap;color:var(--ink)';
+const W = (t) => `<strong style="font-size:inherit;font-weight:600;color:var(--ink);display:inline">${t}</strong>`;
+const RHO = `<span style="${RHO_BOX}">Dilepas = ρ<sub>t</sub> × jumlah pelanggan, dibulatkan, minimal 1:<br>${
+  [['25', '1–3'], ['50', '1–5'], ['75', '1–8']].map(([n, r]) => `<span style="${RHO_CHIP}">${n} pelanggan → ${W(r)}</span>`).join('')}</span>`;
+
 const STEPS = [
   ['Pemilihan operator', 'Memilih satu operator Destroy dan satu operator Repair menggunakan Roulette Wheel.'],
-  ['Pembentukan solusi kandidat', 'Melepas sejumlah pelanggan dari rute, kemudian menyisipkannya kembali.'],
+  ['Pembentukan solusi kandidat', 'Melepas sejumlah pelanggan dari rute, kemudian menyisipkannya kembali.', true],
   ['Pemeriksaan kelayakan', 'Memeriksa kelayakan rute dan susunan muatan pada rute yang berubah menggunakan EP.'],
   ['Evaluasi dan penerimaan solusi', 'Menghitung total biaya dan menentukan apakah solusi kandidat diterima atau ditolak.'],
   ['Penyesuaian bobot operator', 'Memperbarui bobot berdasarkan kinerja operator untuk iterasi berikutnya.'],
@@ -16,7 +26,7 @@ const STEPS = [
 const PARAMS = [
   ['Jumlah iterasi maksimum H', 'Dipilih dari {250, 500, 1.000} pada uji pendahuluan'],
   ['Batas iterasi tanpa perbaikan L', 'L = ⌈ζH⌉, ζ ∈ {0,1; 0,2; 0,4}'],
-  ['Tingkat pelepasan pelanggan ρ<sub>t</sub>', 'Acak 1–10% per iterasi: 1–3, 1–5, 1–8 pelanggan (25, 50, 75)'],
+  ['Tingkat pelepasan pelanggan ρ<sub>t</sub>', 'Diundi acak 1–10% setiap iterasi'],
   ['Retensi bobot sebelumnya β', '80%'],
   ['Random seed', '0–4 (pendahuluan dan evaluasi akhir)'],
 ];
@@ -46,7 +56,7 @@ export default {
         <div>
           <p class="label label--accent">Tahapan dalam satu iterasi</p>
           <ol class="alns-steps">
-            ${STEPS.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}
+            ${STEPS.map(([t, d, rho]) => `<li><b>${t}</b><span>${d}${rho ? RHO : ''}</span></li>`).join('')}
           </ol>
         </div>
         <div>
