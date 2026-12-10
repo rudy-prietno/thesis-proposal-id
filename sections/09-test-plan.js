@@ -18,18 +18,26 @@ const KEPT = ['Pelanggan dan pesanan', 'Katalog produk dan kardus', 'Inventaris 
   'Komponen biaya', 'Operator ALNS', 'Anggaran H dan batas L', 'Daftar seed'];
 
 // Rows of the planned comparison table; the hint names the basis of each metric (Metrik Evaluasi, Skenario Pengujian).
-const RESULT_ROWS = [
-  ['Jumlah kardus (unit)', 'kardus dalam profil'],
-  ['Total volume luar kardus (liter)', m`\sum_{b\in\mathcal B}\bar L_b\bar W_b\bar H_b`],
-  ['Pemanfaatan volume kardus, PVK (%)', 'volume produk ÷ volume dalam kardus'],
-  ['Jenis dan jumlah kendaraan', 'kendaraan yang digunakan'],
-  ['Pemanfaatan ruang muat, PRM (%)', 'volume luar kardus ÷ ruang muat terpakai'],
-  ['Total jarak seluruh rute (km)', m`\sum_{k\in K_{\mathrm{pakai}}}D(R_k)`],
-  ['Total biaya tetap kendaraan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k1}`],
-  ['Total biaya variabel perjalanan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k2}D(R_k)`],
-  ['<b>Total biaya distribusi (Rp)</b>', m`F(X^\star)`, true],
-  ['Waktu komputasi (detik)', m`\Delta t_a=t_a^{\mathrm{akhir}}-t_a^{\mathrm{awal}}`],
+// Four main measures follow the proposal's metrics table (§3.4, Tabel 3.9); the remaining rows are supporting detail
+// that explains where the cost comes from (proposal p. 59, 63).
+const RESULT_GROUPS = [
+  ['Metrik utama (Tabel 3.9)', [
+    ['<b>Total biaya distribusi (Rp)</b> dan PB (%)', m`F(X^\star)`, true],
+    ['Pemanfaatan volume kardus, PVK (%)', 'volume produk ÷ volume dalam kardus'],
+    ['Pemanfaatan ruang muat, PRM (%)', 'volume luar kardus ÷ ruang muat terpakai'],
+    ['Waktu komputasi (detik)', m`\Delta t_a=t_a^{\mathrm{akhir}}-t_a^{\mathrm{awal}}`],
+  ]],
+  ['Rincian pendukung, untuk menjelaskan biaya', [
+    ['Jumlah kardus (unit)', 'kardus dalam profil'],
+    ['Total volume luar kardus (liter)', m`\sum_{b\in\mathcal B}\bar L_b\bar W_b\bar H_b`],
+    ['Jenis dan jumlah kendaraan', 'kendaraan yang digunakan'],
+    ['Total jarak seluruh rute (km)', m`\sum_{k\in K_{\mathrm{pakai}}}D(R_k)`],
+    ['Total biaya tetap kendaraan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k1}`],
+    ['Total biaya variabel perjalanan (Rp)', m`\sum_{k\in K_{\mathrm{pakai}}}c_{k2}D(R_k)`],
+  ]],
 ];
+const GROUP_ROW = 'font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;'
+  + 'color:var(--accent);padding-top:8px;padding-bottom:4px;background:transparent';
 
 // Styles live with the diagram so the slide does not depend on a separate stylesheet update.
 const GROUP_STYLE = `<style>
@@ -246,8 +254,9 @@ export default {
             <p class="label label--accent">Rencana penyajian hasil</p>
             <table class="tp-table tp-results"><thead><tr><th>Metrik evaluasi</th><th>Tanpa optimasi Tahap 1</th>
               <th>Dengan optimasi Tahap 1</th></tr></thead>
-              <tbody>${RESULT_ROWS.map(([label, hint, strong]) => `<tr class="${strong ? 'is-key' : ''}"><td>${label}
-                <small>${hint}</small></td><td>…</td><td>…</td></tr>`).join('')}</tbody></table>
+              <tbody>${RESULT_GROUPS.map(([group, rows], g) => `<tr><td colspan="3" style="${GROUP_ROW}${g ? ';color:var(--ink-3)' : ''}">${group}</td></tr>${
+                rows.map(([label, hint, strong]) => `<tr class="${strong ? 'is-key' : ''}"${g ? ' style="color:var(--ink-2)"' : ''}><td>${label}
+                <small>${hint}</small></td><td>…</td><td>…</td></tr>`).join('')}`).join('')}</tbody></table>
           </section>
         </div>
       </div>`,
