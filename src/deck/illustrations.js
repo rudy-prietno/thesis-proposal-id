@@ -89,7 +89,7 @@ export function truckAndRoute() {
 }
 
 /**
- * Wireframe carton with the plane an FFD rule fills first, in the same axes as the
+ * Wireframe carton with the plane an FF rule fills first, in the same axes as the
  * 3D simulations (x right, y back, z up; origin front-left-bottom):
  * wall (z, x, y) → floor z = 0, layer (y, x, z) → front slice y = 0, column (x, y, z) → left slice x = 0.
  */

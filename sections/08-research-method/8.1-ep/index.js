@@ -1,4 +1,4 @@
-// 8.1 Extreme Point (EP) — the FFD / BF overview, then the feasibility check items (Bab III §3.3.3).
+// 8.1 Extreme Point (EP) — the FF / BF overview, then the feasibility check items (Bab III §3.3.3).
 import { m } from '../../../src/deck/markup.js';
 
 // ------------------------------------------- feasibility check illustrations
@@ -47,7 +47,7 @@ export default {
         <div class="ep-branch" aria-hidden="true"><i></i><i></i></div>
         <div class="ep-cards">
           <div class="ep-card">
-            <h3>First Fit Decreasing</h3>
+            <h3>First Fit (FF)</h3>
             <p>Produk diurutkan (tidak rapuh lebih dulu, lalu volume terbesar), kemudian ditempatkan pada kandidat posisi
               layak <b>pertama</b> yang ditemukan.</p>
             <p class="label label--accent">Prioritas pemeriksaan titik</p>
@@ -58,7 +58,7 @@ export default {
             </dl>
           </div>
           <div class="ep-card">
-            <h3>Best Fit</h3>
+            <h3>Best Fit (BF)</h3>
             <p>Seluruh kandidat posisi dan orientasi yang layak dievaluasi untuk menentukan posisi penempatan <b>terbaik</b>.</p>
             <p class="label label--accent">Kriteria pemilihan posisi</p>
             <div class="ep-criteria"><b>Efisiensi pemanfaatan ruang pengemasan</b>
@@ -67,8 +67,8 @@ export default {
         </div>
         <div class="ep-diff">
           <p class="label label--accent">Perbedaan utama</p>
-          <div><h3>First Fit Decreasing</h3><p>Berhenti pada kandidat penempatan layak pertama.</p></div>
-          <div><h3>Best Fit</h3><p>Membandingkan seluruh kandidat penempatan layak.</p></div>
+          <div><h3>First Fit (FF)</h3><p>Berhenti pada kandidat penempatan layak pertama.</p></div>
+          <div><h3>Best Fit (BF)</h3><p>Membandingkan seluruh kandidat penempatan layak.</p></div>
         </div>`,
     },
     {

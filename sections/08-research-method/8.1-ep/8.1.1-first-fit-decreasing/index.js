@@ -1,11 +1,11 @@
-// 8.1.1 First Fit Decreasing — ordering, first-fit selection and the three point-priority rules,
+// 8.1.1 First Fit (FF) — ordering, first-fit selection and the three point-priority rules,
 // plus a side-by-side comparison of the three FF modes.
 import { tex } from '../../../../src/deck/markup.js';
 import { fillRuleArt } from '../../../../src/deck/illustrations.js';
 import { mountPackingCompare } from '../../../../src/simulations/packing-compare.js';
 
 const NUMBER = '8.1.1';
-const TITLE = 'First Fit Decreasing';
+const TITLE = 'First Fit (FF)';
 
 const numbered = (items) => `<ol class="ffd-steps">${items.map(([title, text]) =>
   `<li><b>${title}</b><span>${text}</span></li>`).join('')}</ol>`;
@@ -23,7 +23,7 @@ export default {
         prioritas pengemasan, kemudian ditempatkan pada posisi dan orientasi pertama yang memenuhi seluruh kendala.</p>
       <div class="ffd">
         <div>
-          <p class="label label--accent">Decreasing — pengurutan produk</p>
+          <p class="label label--accent">Pengurutan produk</p>
           ${numbered([
             ['Prioritas kerapuhan', 'Produk tidak rapuh diproses terlebih dahulu, kemudian produk rapuh.'],
             ['Prioritas volume', 'Pada kelompok kerapuhan yang sama, produk diurutkan dari volume terbesar hingga terkecil.'],
@@ -55,7 +55,7 @@ export default {
           <p class="label label--accent ffd-rule-top">Pemilihan jenis kardus</p>
           <ul class="ffd-carton">
             <li><b>Katalog ${tex('G_c')}:</b> jika ada produk berpendingin, seluruh produk pelanggan dikemas di COLD-S atau
-              COLD-M; jika tidak ada, hanya di AMB-S, AMB-M, atau AMB-T.</li>
+              COLD-M; jika tidak ada, kategori tidak dibatasi (AMB maupun COLD).</li>
             <li><b>Kardus baru:</b> jenis pertama dalam ${tex('G_c')}, dari volume dalam terbesar, yang memuat produk di (0, 0, 0).</li>
             <li><b>Rekursi ${tex('\\eta')}:</b> kardus dengan pemanfaatan di bawah ${tex('\\eta')} dikemas ulang dengan jenis
               ${tex('G_c')} yang lebih kecil.</li>

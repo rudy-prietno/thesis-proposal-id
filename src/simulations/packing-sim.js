@@ -3,7 +3,7 @@
 //   1 estimate — the candidate extreme points, ranked by the q key;
 //   2 plan     — each (point, orientation) checked; the chosen one shown as a ghost;
 //   3 place    — the product placed and the new extreme points it creates.
-// Used by the FFD slides (wall / layer / column) and the best-fit slide.
+// Used by the FF slides (wall / layer / column) and the best-fit slide.
 
 import { packCustomerOrder, makeConfig, itemOrderKey, allowedCartonTypes } from '../engine/packing.js';
 import { CONSTRUCTION_KEYS, orientations } from '../engine/geometry.js';

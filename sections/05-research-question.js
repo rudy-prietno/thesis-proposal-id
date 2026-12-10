@@ -38,7 +38,7 @@ export default {
       <div class="rq-cards">
         ${card({ tag: 'PP1 · Tahap 1', art: openCarton(), title: 'Pengemasan produk',
           question: 'Bagaimana cara penempatan produk memengaruhi jumlah kardus dan pemanfaatan volumenya?',
-          method: 'EP dengan <i>First Fit Decreasing</i> (FFD) dan <i>Best Fit Decreasing</i> (BFD)', measure: 'Jumlah kardus dan pemanfaatan volume kardus' })}
+          method: 'EP dengan <i>First Fit</i> (FF) dan <i>Best Fit</i> (BF)', measure: 'Jumlah kardus dan pemanfaatan volume kardus' })}
         ${card({ tag: 'PP2 · Tahap 2', art: boxTruck(), title: 'Pemuatan dan perutean',
           question: 'Bagaimana menentukan kendaraan dan rute dengan biaya minimum serta memenuhi seluruh kendala?',
           method: 'Konstruksi berbasis EP + ALNS', measure: 'Total biaya, kelayakan, dan pemanfaatan ruang muat' })}

@@ -11,7 +11,7 @@ const lines = (x, y, values, gap = 22, cls = 'm-text') => values.map((v, i) => t
 const arrow = (d) => `<path d="${d}" class="m-edge" marker-end="url(#m-arr)"/>`;
 const line = (d) => `<path d="${d}" class="m-edge"/>`;
 
-/** Stage 1: instance → EP (FFD | BF) → cardboard profile. */
+/** Stage 1: instance → EP (FF | BF) → cardboard profile. */
 function stage1() {
   const [ax0, ax1] = COLS.a; const [bx0, bx1] = COLS.b; const [cx0, cx1] = COLS.c;
   const y = 34; const h = 130; const cy = y + h / 2;
@@ -23,10 +23,10 @@ function stage1() {
     ${rect(bx0, y, bx1 - bx0, h, 'group')}
     ${text(mid(COLS.b), y + 30, 'Extreme Point (EP)', 'm-title')}
     ${rect(bx0 + 20, y + 46, 460, 70)}
-    ${text(bx0 + 250, y + 74, 'First Fit Decreasing', 'm-strong')}
+    ${text(bx0 + 250, y + 74, 'First Fit (FF)', 'm-strong')}
     ${text(bx0 + 250, y + 98, 'wall · layer · column building')}
     ${rect(bx0 + 500, y + 46, 240, 70)}
-    ${text(bx0 + 620, y + 74, 'Best Fit', 'm-strong')}
+    ${text(bx0 + 620, y + 74, 'Best Fit (BF)', 'm-strong')}
     ${text(bx0 + 620, y + 98, 'kandidat terbaik')}
 
     ${rect(cx0, y, cx1 - cx0, h, 'result')}
