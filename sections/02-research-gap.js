@@ -28,7 +28,7 @@ const matrix = table(
     ['Wei dkk. (2014)', N, `${Y}<sup>a</sup>`, D, `${Y}<sup>b</sup>`, N, Y],
     ['Meliani dkk. (2022)', N, Y, D, Y, D, Y],
     ['Tsao dkk. (2024)', Y, N, N, N, D, N],
-    ['Liu dkk. (2024)', Y, `${Y}<sup>c</sup>`, N, D, D, Y],
+    ['Liu dkk. (2024)', `${Y}<sup>c</sup>`, `${Y}<sup>d</sup>`, N, D, D, Y],
     ['<b>Penelitian ini</b>', Y, Y, Y, Y, Y, Y],
   ],
   { className: 'table table--compact' },
@@ -54,7 +54,8 @@ export default {
             <dt>${D}</dt><dd>tidak menjadi fokus</dd>
             <dt><sup>a</sup></dt><dd>rasio penopang 75%, aturan rapuh berbeda</dd>
             <dt><sup>b</sup></dt><dd>jumlah kendaraan per tipe tidak dibatasi</dd>
-            <dt><sup>c</sup></dt><dd>palet ke truk, tanpa LIFO dan kestabilan</dd>
+            <dt><sup>c</sup></dt><dd>pengemasan kotak → palet, bukan produk → kardus</dd>
+            <dt><sup>d</sup></dt><dd>palet ke truk, tanpa LIFO dan kestabilan</dd>
           </dl></div>
         <div>
           <p class="label">Rumusan celah</p>
