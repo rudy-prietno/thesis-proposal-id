@@ -14,11 +14,11 @@ const STEPS = [
 ];
 
 const PARAMS = [
-  ['Jumlah iterasi maksimum', 'Hasil uji pendahuluan'],
-  ['Batas iterasi tanpa perbaikan', 'Ditentukan berdasarkan H'],
-  ['Tingkat pelepasan pelanggan', 'Diundi acak 1–10% setiap iterasi'],
-  ['Retensi bobot sebelumnya', '80%'],
-  ['Random seed', '0–2 (pendahuluan), 0–4 (evaluasi)'],
+  ['Jumlah iterasi maksimum H', 'Dipilih dari {250, 500, 1.000} pada uji pendahuluan'],
+  ['Batas iterasi tanpa perbaikan L', 'L = ⌈ζH⌉, ζ ∈ {0,1; 0,2; 0,4}'],
+  ['Tingkat pelepasan pelanggan ρ<sub>t</sub>', 'Acak 1–10% per iterasi: 1–3, 1–5, 1–8 pelanggan (25, 50, 75)'],
+  ['Retensi bobot sebelumnya β', '80%'],
+  ['Random seed', '0–4 (pendahuluan dan evaluasi akhir)'],
 ];
 
 const box = (title, text, kind = '') => `<div class="alns-flow__box ${kind}"><b>${title}</b><span>${text}</span></div>`;
