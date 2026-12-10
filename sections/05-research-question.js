@@ -37,7 +37,7 @@ export default {
         pengemasan, pemuatan tiga dimensi, dan perutean?</p>
       <div class="rq-cards">
         ${card({ tag: 'PP1 · Tahap 1', art: openCarton(), title: 'Pengemasan produk',
-          question: 'Bagaimana konfigurasi EP memengaruhi jumlah kardus dan pemanfaatan volumenya untuk pesanan obat-obatan?',
+          question: 'Bagaimana cara penempatan produk memengaruhi jumlah kardus dan pemanfaatan volumenya?',
           method: 'EP dengan <i>First Fit Decreasing</i> (FFD) dan <i>Best Fit Decreasing</i> (BFD)', measure: 'Jumlah kardus dan pemanfaatan volume kardus' })}
         ${card({ tag: 'PP2 · Tahap 2', art: boxTruck(), title: 'Pemuatan dan perutean',
           question: 'Bagaimana menentukan kendaraan dan rute dengan biaya minimum serta memenuhi seluruh kendala?',
